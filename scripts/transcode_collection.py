@@ -5,8 +5,66 @@ from shutil import copyfile
 import subprocess
 import os
 
-def transcode_collection(src="/home/theof/dj", dst="/home/theof/dj_mp3", force=False,
-        nthreads=8):
+from pathlib import Path
+from mutagen.flac import FLAC
+from mutagen.id3 import ID3, TBPM, ID3NoHeaderError
+from mutagen.mp4 import MP4
+from mutagen import File
+
+def get_bpm(path):
+     ext = path.lower().rsplit(".", 1)[-1]
+     if ext == "flac":                                                           
+         audio = FLAC(path)                                                      
+         return audio.tags.get("bpm", [""])[0]
+                                                                                 
+     elif ext == "mp3":                                                          
+         tags = ID3(path)                                                    
+         return str(tags.get("TBPM"))                                    
+                                                                                 
+     elif ext in ("m4a", "aac"):                                                 
+         audio = MP4(path)                                                       
+         return audio.tags.get("tmpo", [0])[0]
+
+     elif ext == "wav":
+         tags = ID3(path)
+         return str(tags.get("TBPM"))
+
+
+def get_title_artist(path):
+    """
+    Return (title, artist) for an audio file.
+
+    Args:
+        path (str | pathlib.Path): Path to the audio file.
+
+    Returns:
+        tuple[str | None, str | None]:
+            (title, artist), where either value may be None if missing.
+
+    Raises:
+        ValueError: If the file is not a supported audio format.
+    """
+    audio = File(Path(path), easy=True)
+
+    if audio is None:
+        raise ValueError(f"Unsupported or invalid audio file: {path}")
+
+    title = audio.get("title", [None])[0]
+    artist = audio.get("artist", [None])[0]
+
+    for illegal in '<>:"/\\|?*':
+        title = title.replace(illegal, "-")
+        artist = artist.replace(illegal, "-")
+    return title, artist
+
+def transcode_collection(
+        src="/home/theof/dj",
+        dst="/media/theof/Armel",
+        force=False,
+        nthreads=4,
+        supported_formats=[".mp3", ".aac", ".wav", ".aiff"],
+        transcode_ext=".wav"
+        ):
     """
       src: collection's original path
       dst: transcoded music destination
@@ -20,16 +78,27 @@ def transcode_collection(src="/home/theof/dj", dst="/home/theof/dj_mp3", force=F
         src_folder = os.path.join(src, folder)
 
         (root, ext) = os.path.splitext(f)
-        target_ext = '.mp3'
 
-        target = os.path.join(dst_folder, root + target_ext)
         source = os.path.join(src_folder, f)
 
-        if not os.path.exists(target) or force:
-            if ext == ".mp3":
+        try:
+            bpm = round(float(get_bpm(source)))
+            if bpm >= 100:
+                bpm -= 100
+            title, artist = get_title_artist(source)
+            target = os.path.join(dst_folder, f"{bpm}-{title}-{artist}")
+        except:
+            print('Failed to parse tags for ', source, " . not renaming")
+            target = os.path.join(dst_folder, root)
+
+        if ext in supported_formats:
+            target += ext
+            if not os.path.exists(target) or force:
                 copyfile(source, target)
-            else:
-                subprocess.run(["/usr/bin/env", "ffmpeg", "-i", source, target])
+        else:
+            target += transcode_ext
+            if not os.path.exists(target) or force:
+                subprocess.run(["/usr/bin/env", "ffmpeg", "-y", "-i", source, target])
 
     if not os.path.exists(dst):
         os.mkdir(dst)
