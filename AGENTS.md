@@ -8,3 +8,17 @@ The desktop setup shared by the user's screen machines: Bash, Zsh, Vim, Tmux, Al
 - Some files are rewritten by their program and can't be linked: Arduino IDE `~/.arduino15/preferences.txt`, Bitwig's binary prefs.
 - `bashrc` is Debian's default `/etc/skel/.bashrc` plus a block of additions at the end. Each addition checks that its tool exists, so the same file works on every machine. When an installer (rustup, nvm…) appends to `~/.bashrc`, tidy its lines into that block.
 - tmux recalculates automatic window names only when a window prints something. After changing `automatic-rename-format`, reload `tmux.conf`, then run `tmux set -g automatic-rename on` to refresh idle windows too.
+
+## Nextcloud sync (nc-sync)
+
+`scripts/nc-sync.sh` and `systemd/nc-sync.{service,timer}` replace the Nextcloud desktop app: every 10 minutes, `nextcloudcmd` syncs the server's `Documents` with `~/Documents`, both ways. Other folders are opt-in per machine: their names, one per line, in `~/.config/nc-sync/opt-in` (not tracked), each synced with `~/<name>` (e.g. `dj`). The rest of the server is reached with davfs. Offline runs are skipped; a failed sync or a new conflicted copy raises a desktop notification. Logs: `journalctl --user -u nc-sync`.
+
+To enable on a machine, after `install.sh`:
+1. `sudo apt install nextcloud-desktop-cmd libnotify-bin`
+2. Create an app password (Nextcloud web → Settings → Security) and put it in `~/.netrc` (`chmod 600`): `machine cloud.theof.fr login theof password <app password>`.
+3. Opt in to extra folders if wanted (`echo dj >> ~/.config/nc-sync/opt-in`). Make `~/Documents` (and each opted-in folder) a real folder, not a link, then run `nc-sync` once by hand and check the result.
+4. `systemctl --user daemon-reload && systemctl --user enable --now nc-sync.timer`
+
+- First sync over existing files: files present on both sides are downloaded and compared; identical ones stay as they are, with no conflicted copy (checked on minidell, 2026-12-17).
+- Before opting in a folder, compare it with the server: a folder the old desktop app excluded can differ a lot (minidell's `dj` had 52.5 GB only local). See the tidy skill, "Nextcloud folders on disk".
+- The old desktop app can be restarted over D-Bus even with its autostart entries gone: remove the `nextcloud-desktop` package.

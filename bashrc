@@ -115,7 +115,7 @@ fi
 # --- Additions to the Debian default. Each line is skipped where its tool is missing.
 [ -f "$HOME/.cargo/env" ] && . "$HOME/.cargo/env"    # Rust: ~/.cargo/bin
 case ":$PATH:" in *":$HOME/.local/bin:"*) ;; *) PATH="$HOME/.local/bin:$PATH" ;; esac   # proj, dotfiles scripts
-[ -d "$HOME/Documents/code/pico-sdk" ] && export PICO_SDK_PATH="$HOME/Documents/code/pico-sdk"
+[ -d "$HOME/.3rd_party_code/pico-sdk" ] && export PICO_SDK_PATH="$HOME/.3rd_party_code/pico-sdk"
 
 export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"

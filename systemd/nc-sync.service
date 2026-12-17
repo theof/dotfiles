@@ -1,0 +1,7 @@
+[Unit]
+Description=Sync Nextcloud folders (nc-sync)
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/nc-sync
