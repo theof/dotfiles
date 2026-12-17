@@ -9,6 +9,13 @@ The desktop setup shared by the user's screen machines: Bash, Zsh, Vim, Tmux, Al
 - `bashrc` is Debian's default `/etc/skel/.bashrc` plus a block of additions at the end. Each addition checks that its tool exists, so the same file works on every machine. When an installer (rustup, nvm…) appends to `~/.bashrc`, tidy its lines into that block.
 - tmux recalculates automatic window names only when a window prints something. After changing `automatic-rename-format`, reload `tmux.conf`, then run `tmux set -g automatic-rename on` to refresh idle windows too.
 
+## Vim
+
+- Plugins come from Vundle: latest commit of each repo, no pinning. After pulling a vimrc change, run `:PluginUpdate` (installs new plugins and follows a changed plugin URL by itself) and `:PluginClean` (deletes removed ones). It updates every plugin at once.
+- A plugin whose upstream renames its default branch gets stuck: Vundle's clone fetches only the branch it was cloned on, so `:PluginUpdate` fails for it. Fix: delete its folder in `~/.vim/bundle` and `:PluginInstall` (rust.vim, `master` → `main`, 2026-12-17).
+- ALE runs project code: `cargo check` (build scripts, proc macros) on open and save, rust-analyzer on `gd`/`gr`/`K`, the project's own `node_modules` eslint. So the vimrc turns ALE and its completion off for files outside `~/projects` (`g:ale_pattern_options`), and `gd`/`gr`/`K` fall back to Vim's keys there, because those ALE commands ignore `b:ale_enabled`. Checked 2026-12-17 with a `build.rs` that leaves a marker file.
+- Folds are remembered with `mkview`/`loadview` in `~/.vim/view`; `viewoptions=folds,cursor` keeps views from freezing local options.
+
 ## Nextcloud sync (nc-sync)
 
 `scripts/nc-sync.sh` and `systemd/nc-sync.{service,timer}` replace the Nextcloud desktop app: every 10 minutes, `nextcloudcmd` syncs the server's `Documents` with `~/Documents`, both ways. Other folders are opt-in per machine: their names, one per line, in `~/.config/nc-sync/opt-in` (not tracked), each synced with `~/<name>` (e.g. `dj`). The rest of the server is reached with davfs. Offline runs are skipped; a failed sync or a new conflicted copy raises a desktop notification. Logs: `journalctl --user -u nc-sync`.
