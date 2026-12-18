@@ -1,6 +1,6 @@
 # dotfiles
 
-The desktop setup shared by the user's screen machines: Bash, Zsh, Vim, Tmux, Alacritty, X, i3, Dunst, XDG user folders, and small scripts.
+The desktop setup shared by the user's screen machines: Bash, Zsh, Vim, Neovim, Tmux, Alacritty, X, i3, Dunst, XDG user folders, and small scripts.
 
 - `install.sh` links each file into `~` and each `scripts/*` file into `~/.local/bin` without its extension. Safe to re-run; a real file in the way is moved to `<file>.bak`. Same `link()` as `~/projects/knowledge/install.sh`.
 - Edit files here, never the links in `~`.
@@ -14,7 +14,13 @@ The desktop setup shared by the user's screen machines: Bash, Zsh, Vim, Tmux, Al
 - Plugins come from Vundle: latest commit of each repo, no pinning. After pulling a vimrc change, run `:PluginUpdate` (installs new plugins and follows a changed plugin URL by itself) and `:PluginClean` (deletes removed ones). It updates every plugin at once.
 - A plugin whose upstream renames its default branch gets stuck: Vundle's clone fetches only the branch it was cloned on, so `:PluginUpdate` fails for it. Fix: delete its folder in `~/.vim/bundle` and `:PluginInstall` (rust.vim, `master` → `main`, 2026-12-17).
 - ALE runs project code: `cargo check` (build scripts, proc macros) on open and save, rust-analyzer on `gd`/`gr`/`K`, the project's own `node_modules` eslint. So the vimrc turns ALE and its completion off for files outside `~/projects` (`g:ale_pattern_options`), and `gd`/`gr`/`K` fall back to Vim's keys there, because those ALE commands ignore `b:ale_enabled`. Checked 2026-12-17 with a `build.rs` that leaves a marker file.
-- Folds are remembered with `mkview`/`loadview` in `~/.vim/view`; `viewoptions=folds,cursor` keeps views from freezing local options.
+- Folds are remembered with `mkview`/`loadview` in `~/.vim/view`. `viewoptions=folds,cursor` drops most local options, but `folds` still saves fold options (`foldmethod`, `foldexpr`…), which then override the filetype's folding. If a file's folding is wrong, delete its view. Views written before 2026-12-17 hold every option: delete those that contain `setlocal foldmethod` (done on theofdesktop 2026-12-18).
+- Vim draws a closed fold in one colour (`Folded`), never with syntax colours; Neovim keeps them when `foldtext` is empty.
+
+## Neovim
+
+- `nvim/init.lua` sources the vimrc (same Vundle plugins in `~/.vim/bundle`) and adds nvim-orgmode with `vim.pack`, which needs Neovim ≥ 0.12 (Debian 13 ships 0.10.4). In use on theofdesktop since 2026-12-18.
+- vim-orgmode is loaded only under Vim, so `:PluginClean` run from Neovim would delete it from `~/.vim/bundle`: run it from Vim.
 
 ## Nextcloud sync (nc-sync)
 
