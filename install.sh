@@ -14,6 +14,7 @@ link() {  # link <target> <link-path>
 }
 
 link "$D/vimrc"         "$HOME/.vimrc"
+link "$D/nvim/init.lua" "$HOME/.config/nvim/init.lua"
 link "$D/tmux.conf"     "$HOME/.tmux.conf"
 link "$D/zshrc"         "$HOME/.zshrc"
 link "$D/zprofile"      "$HOME/.zprofile"

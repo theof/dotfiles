@@ -5,7 +5,9 @@ call vundle#begin()
 
 Plugin 'VundleVim/Vundle.vim'
 Plugin 'pangloss/vim-javascript'
-Plugin 'jceb/vim-orgmode'
+if !has('nvim')  " Neovim uses nvim-orgmode instead (nvim/init.lua)
+	Plugin 'jceb/vim-orgmode'
+endif
 Plugin 'posva/vim-vue'
 Plugin 'dense-analysis/ale'
 Plugin 'rust-lang/rust.vim'
@@ -45,10 +47,11 @@ set noshowmode
 
 set nu
 set foldmethod=syntax
-" Make folds readable on black bg
-hi Folded ctermfg=Black
-hi Folded ctermbg=DarkGrey
-" Remember folds (and cursor) per file; views keep no options, so vimrc changes still apply
+" Closed folds: one colour for the whole line (Vim draws no syntax colours there),
+" so a bold heading colour on a faint bar
+hi Folded ctermfg=214 ctermbg=237 cterm=bold
+" Remember folds (and cursor) per file. Views still save fold options (foldmethod…):
+" if a file's folding goes wrong, delete its view in ~/.vim/view
 set viewoptions=folds,cursor
 set colorcolumn=80
 
