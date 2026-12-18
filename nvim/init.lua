@@ -10,5 +10,5 @@ vim.pack.add({ 'https://github.com/nvim-orgmode/orgmode' })
 require('orgmode').setup({
   org_agenda_files = '~/nextcloud/org/*.org',
   org_default_notes_file = '~/nextcloud/org/Inbox.org',
-  org_todo_keywords = { 'TODO', 'NEXT', '|', 'DONE', 'CANCELLED' },
+  org_todo_keywords = { 'TODO', 'NEXT', '|', 'DONE', 'CNCL' },  -- as in Spacemacs
 })
