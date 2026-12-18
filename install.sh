@@ -41,6 +41,6 @@ if [ ! -d "$HOME/.vim/bundle/Vundle.vim" ]; then
 fi
 
 # Leftovers of the old setup.py layout
-[ -d "$HOME/scripts" ] && find "$HOME/scripts" -maxdepth 1 -type l -lname '*dotfiles/scripts/*' -delete && rmdir --ignore-fail-on-non-empty "$HOME/scripts"
+[ -d "$HOME/scripts" ] && find "$HOME/scripts" -maxdepth 1 -type l \( -lname '*dotfiles/scripts/*' -o -lname '*dotfiles/./scripts/*' \) -delete && rmdir --ignore-fail-on-non-empty "$HOME/scripts"
 for d in Public Templates Videos; do rmdir "$HOME/$d" 2>/dev/null && echo "removed empty ~/$d"; done
 true
