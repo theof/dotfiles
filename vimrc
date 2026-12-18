@@ -1,4 +1,6 @@
 set nocompatible
+" Before any mapping that uses <Leader>
+let mapleader = " "
 filetype off
 set rtp+=~/.vim/bundle/Vundle.vim
 call vundle#begin()
@@ -89,7 +91,6 @@ nmap <silent> <expr> gd get(b:, 'ale_enabled', 1) ? '<Plug>(ale_go_to_definition
 nmap <silent> <expr> gr get(b:, 'ale_enabled', 1) ? '<Plug>(ale_find_references)' : 'gr'
 nmap <silent> <expr> K get(b:, 'ale_enabled', 1) ? '<Plug>(ale_hover)' : 'K'
 let g:rustfmt_autosave = 1
-let g:maplocalleader = ","
 let g:ale_linters = {'rust': ['analyzer', 'cargo']}
 " ALE runs project code (cargo build scripts, the project's own eslint):
 " only enable it for files under ~/projects. Matched on the path as opened: a file
