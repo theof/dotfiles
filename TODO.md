@@ -6,7 +6,7 @@ _Updated 2026-12-18 on dell7450_
 One shared desktop config across the screen machines, applied with `install.sh`.
 
 ## State
-- Moved from `~/dotfiles` to `~/projects/dotfiles` (2026-12-11); `setup.py` replaced by `install.sh`. Each other machine still has to apply it: see its note in `~/projects/knowledge/machines/`.
+- Moved from `~/dotfiles` to `~/projects/dotfiles` (2026-12-11); `setup.py` replaced by `install.sh`. Done on dell7450 and theofdesktop (2026-12-18); minidell: see its note in `~/projects/knowledge/machines/`.
 - Vim (2026-12-17/18): plugins audited and trimmed, speeddating added, ALE limited to files under `~/projects`, folds remembered with views, leader is space (no local leader). Applied on dell7450 and theofdesktop.
 - Neovim (2026-12-18): `nvim/init.lua` reuses the vimrc and adds nvim-orgmode (keywords `TODO NEXT | DONE CNCL`, as in the old Spacemacs). Running on theofdesktop, which now edits org in Neovim; Emacs removed there.
 - nc-sync (Nextcloud sync, 2026-12-17): running on minidell. dell7450 and theofdesktop: see the to-do in their machine notes.
