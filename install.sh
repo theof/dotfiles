@@ -24,7 +24,8 @@ link "$D/Xresources"    "$HOME/.Xresources"
 link "$D/xinitrc"       "$HOME/.xinitrc"
 link "$D/i3config"      "$HOME/.config/i3/config"
 link "$D/dunstrc"       "$HOME/.config/dunst/dunstrc"
-link "$D/user-dirs.dirs" "$HOME/.config/user-dirs.dirs"
+# theofdesktop keeps its own copy, with Videos (~/Videos links to /data/Videos)
+[ "$(hostname)" = theofdesktop ] || link "$D/user-dirs.dirs" "$HOME/.config/user-dirs.dirs"
 link "$D/systemd/nc-sync.service" "$HOME/.config/systemd/user/nc-sync.service"
 link "$D/systemd/nc-sync.timer"   "$HOME/.config/systemd/user/nc-sync.timer"
 
