@@ -8,6 +8,7 @@ One shared desktop config across the screen machines, applied with `install.sh`.
 ## State
 - `install.sh` is applied on dell7450 and theofdesktop; minidell: see its note in `~/projects/knowledge/machines/`.
 - Vim: the current setup is applied on all three machines. Neovim runs on theofdesktop only, where it also edits the org files.
+- Tmux: mouse on, live on minidell but not yet tried by hand there. The other machines get it after a pull and `tmux source-file ~/.tmux.conf`.
 - nc-sync runs on minidell. dell7450 and theofdesktop: see the to-do in their machine notes.
 
 ## Next
