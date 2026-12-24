@@ -8,7 +8,7 @@ One shared desktop config across the screen machines, applied with `install.sh`.
 ## State
 - `install.sh` is applied on dell7450 and theofdesktop; minidell: see its note in `~/projects/knowledge/machines/`.
 - Vim: the current setup is applied on all three machines. Neovim runs on theofdesktop only, where it also edits the org files.
-- Tmux: mouse on, and copies reach the desktop clipboard; both work on minidell. The other machines get them after a pull and `tmux source-file ~/.tmux.conf`; under Wayland the clipboard also needs `wl-clipboard`.
+- Tmux: mouse on, and copies reach the desktop clipboard; both work on minidell. theofdesktop has pulled them (not tried there yet), dell7450 still has to; a running tmux needs `tmux source-file ~/.tmux.conf`; under Wayland the clipboard also needs `wl-clipboard`.
 - nc-sync runs on minidell. dell7450 and theofdesktop: see the to-do in their machine notes.
 
 ## Next
