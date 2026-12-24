@@ -1,0 +1,12 @@
+# Shared git settings, linked to ~/.config/git/config. Git reads ~/.gitconfig after it:
+# identity and machine-specific settings stay there, and win.
+
+# delta (Debian: git-delta): highlighted diffs. Falls back to plain git where it isn't installed.
+[core]
+	pager = "if command -v delta >/dev/null; then delta; else less; fi"
+[interactive]
+	diffFilter = "if command -v delta >/dev/null; then delta --color-only; else cat; fi"
+[delta]
+	line-numbers = true
+	# n/N jump between files
+	navigate = true
