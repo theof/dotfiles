@@ -1,7 +1,7 @@
 export LANG=en_US.UTF-8
 export EDITOR=vim
 
-export PATH=$HOME/.npm/bin:$HOME/.cargo/bin:$PATH
+export PATH=$HOME/.local/bin:$HOME/.npm/bin:$HOME/.cargo/bin:$PATH
 PS1='%F{blue}%~ %(?.%F{green}.%F{red})%#%f '
 
 # Lines configured by zsh-newuser-install
