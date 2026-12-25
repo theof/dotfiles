@@ -19,7 +19,7 @@ The desktop setup shared by the user's screen machines: Bash, Zsh, Git, Vim, Neo
 
 ## Neovim
 
-- `nvim/init.lua` sources the vimrc (same Vundle plugins in `~/.vim/bundle`) and adds nvim-orgmode with `vim.pack`, which needs Neovim ≥ 0.12 (Debian 13 ships 0.10.4). In use on theofdesktop since 2026-12-18.
+- `nvim/init.lua` sources the vimrc (same Vundle plugins in `~/.vim/bundle`) and adds nvim-orgmode with `vim.pack`, which needs Neovim ≥ 0.12 (Debian 13 ships 0.10.4). Its first start compiles a grammar: needs a C compiler. In use on theofdesktop since 2026-12-18, and on the shell VM.
 - vim-orgmode is loaded only under Vim, so `:PluginClean` run from Neovim would delete it from `~/.vim/bundle`: run it from Vim.
 
 ## Nextcloud sync (nc-sync)
