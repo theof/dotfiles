@@ -20,6 +20,8 @@ link "$D/zshrc"         "$HOME/.zshrc"
 link "$D/zprofile"      "$HOME/.zprofile"
 link "$D/bashrc"        "$HOME/.bashrc"
 link "$D/gitconfig"     "$HOME/.config/git/config"
+# Without ~/.gitconfig, `git config --global` would write into the linked file, i.e. this repo
+[ -e "$HOME/.gitconfig" ] || { touch "$HOME/.gitconfig"; echo "created empty ~/.gitconfig"; }
 link "$D/alacritty.yml" "$HOME/.alacritty.yml"
 link "$D/Xresources"    "$HOME/.Xresources"
 link "$D/xinitrc"       "$HOME/.xinitrc"
