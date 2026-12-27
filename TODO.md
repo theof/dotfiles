@@ -1,6 +1,6 @@
 # TODO
 
-_Updated 2026-12-24 on minidell_
+_Updated 2026-12-27 on minidell_
 
 ## Goal
 One shared desktop config across the screen machines, applied with `install.sh`.
@@ -12,6 +12,7 @@ One shared desktop config across the screen machines, applied with `install.sh`.
 - nc-sync runs on minidell. dell7450 and theofdesktop: see the to-do in their machine notes.
 
 ## Next
+- [ ] Shell VM: `touch ~/.gitconfig` (or re-run `install.sh`), so that `git config --global` doesn't write into this repo (README, `gitconfig`)
 - [ ] `scripts/create_desktop_cmd` writes to the literal path `"~/.local/share/applications"` (quoted `~` is not expanded, and it's a folder, not a file): fix or drop.
 
 ## Open questions
