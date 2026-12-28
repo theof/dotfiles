@@ -1,6 +1,6 @@
 # TODO
 
-_Updated 2026-12-27 on minidell_
+_Updated 2026-12-28 on theofdesktop_
 
 ## Goal
 One shared desktop config across the screen machines, applied with `install.sh`.
@@ -9,7 +9,7 @@ One shared desktop config across the screen machines, applied with `install.sh`.
 - `install.sh` is applied on dell7450 and theofdesktop; minidell: see its note in `~/projects/knowledge/machines/`.
 - Vim: the current setup is applied on all three machines. Neovim runs on theofdesktop and the shell VM (where infra's playbook installs these dotfiles), and edits the org files on both.
 - Tmux: mouse on, and copies reach the desktop clipboard; both work on minidell. theofdesktop has pulled them (not tried there yet), dell7450 still has to; a running tmux needs `tmux source-file ~/.tmux.conf`; under Wayland the clipboard also needs `wl-clipboard`.
-- nc-sync runs on minidell. dell7450 and theofdesktop: see the to-do in their machine notes.
+- nc-sync runs on minidell. dell7450: see the to-do in its machine note. theofdesktop: left off (the user, 2026-12-28).
 
 ## Next
 - [ ] Shell VM: `touch ~/.gitconfig` (or re-run `install.sh`), so that `git config --global` doesn't write into this repo (README, `gitconfig`)
